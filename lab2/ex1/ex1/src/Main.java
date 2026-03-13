@@ -4,6 +4,7 @@ import model.MyFirstInterface;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -50,6 +51,48 @@ public class Main {
         //1.List all books
         //2.Add a book
         //3.Find a book by name
+
+        while(true){
+            System.out.println("Choose an option:");
+            System.out.println("1. List all books");
+            System.out.println("2. Add a book");
+            System.out.println("3. Find a book by name");
+            System.out.println("4. Exit");
+            Scanner sc = new Scanner(System.in);
+            int option = sc.nextInt();
+            if(option == 1){
+                System.out.println(Arrays.toString(books));
+            }
+            else if(option == 2){
+                System.out.println("Enter book name:");
+                String name = sc.next();
+                System.out.println("Enter book author:");
+                String author = sc.next();
+                System.out.println("Enter book year:");
+                String year = sc.next();
+                Book newBook = new Book(name, author, year);
+                books = addBook(books, newBook);
+                System.out.println("Book added successfully!");
+            }
+            else if(option == 3){
+                System.out.println("Enter book name:");
+                String name = sc.next();
+                Book foundBook = findBookByName(books, name);
+                if(foundBook != null){
+                    System.out.println(foundBook);
+                }
+                else{
+                    System.out.println("Book not found!");
+                }
+            }
+            else if (option == 4){
+                System.out.println("Exiting...");
+                System.exit(0);
+            }
+             else {
+                System.out.println("Invalid option! Please try again.");
+            }
+        }
     }
 
     private static Book findBookByName(Book [] books, String name) {
