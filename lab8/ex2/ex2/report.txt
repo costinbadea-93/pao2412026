@@ -1,0 +1,11 @@
+=============================================
+         E-COMMERCE BUSINESS REPORT          
+=============================================
+Generated on: Thu May 21 19:45:58 EEST 2026
+
+Customer: Alice | Total Spent: $1225.00
+  Products: Item: LAPTOP, Item: MOUSE
+---------------------------------------------
+Customer: Bob | Total Spent: $45.00
+  Products: Item: KEYBOARD
+---------------------------------------------
